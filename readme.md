@@ -234,7 +234,7 @@ including: unauthenticated `/admin` → 307, receipt 401 without session, privat
 
 ## Deployment note (demo)
 
-The included Vercel preview is a **read-only catalog demo**. Its clean sample database and cover images are copied into the function's temporary storage on cold start. In Vercel, set the environment variable `DEMO_READ_ONLY` to `1` for **Production, Preview, and Development** to disable admin access and order submission. Vercel's temporary storage can reset at any time, so this is not suitable for real orders or customer information. No other environment variables are needed for the preview.
+The included Vercel or Railway preview is a **read-only catalog demo** with six sample books. Its clean sample database and cover images are copied into temporary storage at startup. Set the environment variable `DEMO_READ_ONLY` to `1` to disable admin access and order submission. Temporary storage can reset at any time, so this is not suitable for real orders or customer information. No other environment variables are needed for the preview.
 
 For a writable single-instance demo, Railway requires a persistent volume mounted at `DATA_DIR`. Before taking real orders, follow [docs/PRODUCTION_MIGRATION.md](docs/PRODUCTION_MIGRATION.md) to replace SQLite and local file storage with managed services.
 

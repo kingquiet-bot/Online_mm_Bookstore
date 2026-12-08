@@ -24,9 +24,9 @@ statementProto.all = function patchedAll(this: unknown, ...args: unknown[]) {
   return Array.isArray(rows) ? rows.map((row) => Object.assign({}, row)) : rows;
 };
 
-const vercelDemo = process.env.VERCEL === '1' && process.env.DEMO_READ_ONLY === '1';
+const demoPreview = process.env.DEMO_READ_ONLY === '1';
 const DATA_DIR = path.resolve(
-  process.env.DATA_DIR || (vercelDemo ? '/tmp/bookstore-demo' : './data'),
+  process.env.DATA_DIR || (demoPreview ? '/tmp/bookstore-demo' : './data'),
 );
 const DB_PATH = path.join(DATA_DIR, 'bookstore.db');
 
@@ -37,7 +37,7 @@ declare global {
 
 function createDb(): DatabaseSync {
   fs.mkdirSync(DATA_DIR, { recursive: true });
-  if (vercelDemo && !fs.existsSync(DB_PATH)) {
+  if (demoPreview && !fs.existsSync(DB_PATH)) {
     fs.copyFileSync(path.join(process.cwd(), 'demo-assets', 'bookstore.db'), DB_PATH);
     const sourceCovers = path.join(process.cwd(), 'demo-assets', 'covers');
     const targetCovers = path.join(DATA_DIR, 'uploads', 'covers');

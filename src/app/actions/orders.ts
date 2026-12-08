@@ -7,6 +7,7 @@ import { getLocale } from '@/lib/locale';
 import { createOrder } from '@/lib/orders';
 import { clientIpFromHeaders, rateLimit, rateLimitMessage } from '@/lib/ratelimit';
 import { verifyTurnstile } from '@/lib/turnstile';
+import { isReadOnlyDemo } from '@/lib/demo';
 import {
   cleanMultiline,
   cleanSingleLine,
@@ -31,7 +32,7 @@ export async function createOrderAction(
   _prev: OrderFormState,
   formData: FormData,
 ): Promise<OrderFormState> {
-  if (process.env.DEMO_READ_ONLY === '1') {
+  if (isReadOnlyDemo()) {
     return { errors: {}, message: 'Online ordering is disabled in this demo.' };
   }
   const headerList = await headers();

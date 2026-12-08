@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { getAdmin } from '@/lib/auth';
 import { getSettings } from '@/lib/settings';
 import { LoginForm } from './loginform';
+import { isReadOnlyDemo } from '@/lib/demo';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminLoginPage() {
-  if (process.env.DEMO_READ_ONLY === '1') {
+  if (isReadOnlyDemo()) {
     return <main className="container" style={{ paddingBlock: '4rem' }}><h1>Admin access disabled</h1><p>This public preview is read-only.</p><Link href="/">Return to the bookstore</Link></main>;
   }
   if (await getAdmin()) redirect('/admin');

@@ -10,6 +10,7 @@ import { coverUrl } from '@/lib/media';
 import { getPublishedBookBySlug, listActivePaymentMethods } from '@/lib/store';
 import { turnstileSiteKey } from '@/lib/turnstile';
 import { OrderForm } from './orderform';
+import { isReadOnlyDemo } from '@/lib/demo';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,7 +30,7 @@ export default async function OrderPage({ params }: Props) {
   if (!book) notFound();
 
   const { locale, t } = await getT();
-  if (process.env.DEMO_READ_ONLY === '1') {
+  if (isReadOnlyDemo()) {
     return (
       <>
         <SiteHeader />

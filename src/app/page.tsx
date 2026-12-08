@@ -7,6 +7,7 @@ import type { Locale } from '@/lib/i18n';
 import { getT, type Translator } from '@/lib/locale';
 import { coverUrl } from '@/lib/media';
 import { getSettings } from '@/lib/settings';
+import { isReadOnlyDemo } from '@/lib/demo';
 import { listPublishedBooks, type Book } from '@/lib/store';
 
 export const dynamic = 'force-dynamic';
@@ -55,7 +56,7 @@ function BookCard({
           <span className="price">
             {formatAmount(book.price_mmk)} <span className="price__unit">{t('ကျပ်')}</span>
           </span>
-          {process.env.DEMO_READ_ONLY !== '1' && (
+          {!isReadOnlyDemo() && (
             <Link href={`/books/${book.slug}/order`} className="book-card__link">
               {t('မှာယူမည်')}
             </Link>
@@ -85,7 +86,7 @@ export default async function HomePage() {
                 <Link href="#books" className="btn btn--lg">
                   {t('စာအုပ်များ ကြည့်ရန်')}
                 </Link>
-                {process.env.DEMO_READ_ONLY !== '1' && (
+                {!isReadOnlyDemo() && (
                   <Link href="/check-order" className="btn btn--ghost btn--lg">
                     {t('Order စစ်ရန်')}
                   </Link>

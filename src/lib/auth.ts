@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { safeEqual, signPayload } from './tokens';
+import { isReadOnlyDemo } from './demo';
 
 export const SESSION_COOKIE = 'bs_admin_session';
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
@@ -70,14 +71,14 @@ export const sessionCookieOptions = {
 };
 
 export async function getAdmin(): Promise<AdminIdentity | null> {
-  if (process.env.DEMO_READ_ONLY === '1') return null;
+  if (isReadOnlyDemo()) return null;
   const store = await cookies();
   return verifySessionValue(store.get(SESSION_COOKIE)?.value);
 }
 
 /** For server components and server actions. Redirects unauthenticated users. */
 export async function requireAdmin(): Promise<AdminIdentity> {
-  if (process.env.DEMO_READ_ONLY === '1') {
+  if (isReadOnlyDemo()) {
     throw new Error('Admin access is disabled in the public demo.');
   }
   const admin = await getAdmin();

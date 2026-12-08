@@ -1,6 +1,7 @@
 import { DatabaseSync, StatementSync } from 'node:sqlite';
 import fs from 'node:fs';
 import path from 'node:path';
+import { isReadOnlyDemo } from './demo';
 
 /**
  * node:sqlite returns rows with a null prototype, which React refuses to
@@ -24,7 +25,7 @@ statementProto.all = function patchedAll(this: unknown, ...args: unknown[]) {
   return Array.isArray(rows) ? rows.map((row) => Object.assign({}, row)) : rows;
 };
 
-const demoPreview = process.env.DEMO_READ_ONLY === '1';
+const demoPreview = isReadOnlyDemo();
 const DATA_DIR = path.resolve(
   process.env.DATA_DIR || (demoPreview ? '/tmp/bookstore-demo' : './data'),
 );

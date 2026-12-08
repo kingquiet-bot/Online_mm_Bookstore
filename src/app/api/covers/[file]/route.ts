@@ -1,5 +1,6 @@
 import { storage } from '@/lib/storage';
 import { getDb } from '@/lib/db';
+import { isReadOnlyDemo } from '@/lib/demo';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,7 +22,7 @@ export async function GET(
   }
 
   try {
-    if (process.env.DEMO_READ_ONLY === '1') getDb();
+    if (isReadOnlyDemo()) getDb();
     const bytes = await storage.get(`covers/${match[1]}.${match[2]}`);
     return new Response(new Uint8Array(bytes), {
       status: 200,

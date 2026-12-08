@@ -19,6 +19,7 @@ import { updateSettings } from '@/lib/settings';
 import { MAX_COVER_BYTES, MAX_PDF_BYTES, randomStorageKey, sniffImage, storage } from '@/lib/storage';
 import { cleanMultiline, cleanSingleLine, isEmail } from '@/lib/validation';
 import { getBookById } from '@/lib/store';
+import { isReadOnlyDemo } from '@/lib/demo';
 
 export type AdminState = {
   ok?: boolean;
@@ -29,7 +30,7 @@ export type AdminState = {
 /* ----------------------------------- auth ---------------------------------- */
 
 export async function loginAction(_prev: AdminState, formData: FormData): Promise<AdminState> {
-  if (process.env.DEMO_READ_ONLY === '1') {
+  if (isReadOnlyDemo()) {
     return { ok: false, message: 'Admin access is disabled in this demo.' };
   }
   const headerList = await headers();

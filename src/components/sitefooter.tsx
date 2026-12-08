@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { storeName, storeTagline } from '@/lib/content';
 import { getT } from '@/lib/locale';
 import { getSettings } from '@/lib/settings';
+import { isReadOnlyDemo } from '@/lib/demo';
 
 export async function SiteFooter() {
   const { locale, t } = await getT();
@@ -23,8 +24,8 @@ export async function SiteFooter() {
         <div className="stack" style={{ gap: 8 }}>
           <div className="footer-links">
             <Link href="/">{t('စာအုပ်များ')}</Link>
-            {process.env.DEMO_READ_ONLY !== '1' && <Link href="/check-order">{t('Order စစ်ရန်')}</Link>}
-            {process.env.DEMO_READ_ONLY !== '1' && <Link href="/admin">{t('အုပ်ချုပ်သူ')}</Link>}
+            {!isReadOnlyDemo() && <Link href="/check-order">{t('Order စစ်ရန်')}</Link>}
+            {!isReadOnlyDemo() && <Link href="/admin">{t('အုပ်ချုပ်သူ')}</Link>}
           </div>
           <div className="tiny">
             {t('မှာယူမှုအခြေအနေနှင့် ဒေါင်းလုဒ်လင့်များကို အီးမေးလ်ဖြင့် ပေးပို့ပါသည်။')}

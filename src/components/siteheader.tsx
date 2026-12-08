@@ -3,6 +3,7 @@ import { LanguageSwitch } from '@/components/languageswitch';
 import { storeName, storeTagline } from '@/lib/content';
 import { getT } from '@/lib/locale';
 import { getSettings } from '@/lib/settings';
+import { isReadOnlyDemo } from '@/lib/demo';
 
 export async function SiteHeader() {
   const { locale, t } = await getT();
@@ -26,8 +27,8 @@ export async function SiteHeader() {
         </Link>
         <nav className="site-nav" aria-label={t('ပင်မ လမ်းညွှန်')}>
           <Link href="/#books">{t('စာအုပ်များ')}</Link>
-          {process.env.DEMO_READ_ONLY !== '1' && <Link href="/check-order">{t('Order စစ်ရန်')}</Link>}
-          {process.env.DEMO_READ_ONLY !== '1' && <Link href="/admin">{t('အုပ်ချုပ်သူ')}</Link>}
+          {!isReadOnlyDemo() && <Link href="/check-order">{t('Order စစ်ရန်')}</Link>}
+          {!isReadOnlyDemo() && <Link href="/admin">{t('အုပ်ချုပ်သူ')}</Link>}
         </nav>
         <LanguageSwitch locale={locale} />
       </div>
